@@ -1,0 +1,25 @@
+package v
+
+var (
+	ErrBind                 = "ErrBind"
+	ErrValidation           = "ErrValidation"
+	ErrEncrypt              = "ErrEncrypt"
+	ErrDatabase             = "ErrDatabase"
+	ErrRecordNotFound       = "ErrRecordNotFound"
+	ErrIamForbidden         = "ErrIamForbidden"
+	ErrPasswordIncorrect    = "ErrPasswordIncorrect"
+	ErrTokenParse           = "ErrTokenParse"
+	ErrTokenSign            = "ErrTokenSign"
+	ErrTokenExpired         = "ErrTokenExpired"
+	ErrTokenInvalid         = "ErrTokenInvalid"
+	ErrMissingAuthorization = "ErrMissingAuthorization"
+	ErrRateLimit            = "ErrRateLimit"
+	ErrLicenseNotFound      = "ErrLicenseNotFound"
+	ErrLicenseInvalid       = "ErrLicenseInvalid"
+	ErrLicenseExpire        = "ErrLicenseExpire"
+	ErrAmountExceed         = "ErrAmountExceed"
+	ErrUserNotFound         = "ErrUserNotFound"
+	ErrAuthentication       = "ErrAuthentication"
+	ErrRefreshTokenExpired  = "ErrRefreshTokenExpired"
+	ErrDataParse            = "ErrDataParse"
+)

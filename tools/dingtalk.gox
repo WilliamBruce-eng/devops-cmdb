@@ -1,0 +1,76 @@
+package main
+
+import (
+	"fmt"
+	"os"
+
+	openapi "github.com/alibabacloud-go/darabonba-openapi/client"
+	dingtalkrobot_1_0 "github.com/alibabacloud-go/dingtalk/robot_1_0"
+	util "github.com/alibabacloud-go/tea-utils/service"
+	"github.com/alibabacloud-go/tea/tea"
+)
+
+/**
+ * 使用 Token 初始化账号Client
+ * @return Client
+ * @throws Exception
+ */
+func CreateClient() (_result *dingtalkrobot_1_0.Client, _err error) {
+	config := &openapi.Config{}
+	config.Protocol = tea.String("https")
+	config.RegionId = tea.String("central")
+	_result = &dingtalkrobot_1_0.Client{}
+	_result, _err = dingtalkrobot_1_0.NewClient(config)
+	return _result, _err
+}
+
+func _main(args []*string) (_err error) {
+	client, _err := CreateClient()
+	if _err != nil {
+		return _err
+	}
+
+	batchSendOTOHeaders := &dingtalkrobot_1_0.BatchSendOTOHeaders{}
+	batchSendOTOHeaders.SetXAcsDingtalkAccessToken("73a95ead71ea30b0a6b7ff9ab377dc72")
+	fmt.Println(tea.StringValue(batchSendOTOHeaders.XAcsDingtalkAccessToken))
+	batchSendOTORequest := &dingtalkrobot_1_0.BatchSendOTORequest{
+		RobotCode: tea.String("dingxvp2locvtlggdzeb"),
+		UserIds:   []*string{tea.String("manager1234")},
+		MsgKey:    tea.String("sampleMarkdown"),
+		MsgParam:  tea.String("{\"text\": \"hello text\",\"title\": \"hello title\"}"),
+	}
+	tryErr := func() (_e error) {
+		defer func() {
+			if r := tea.Recover(recover()); r != nil {
+				_e = r
+			}
+		}()
+		_, _err = client.BatchSendOTOWithOptions(batchSendOTORequest, batchSendOTOHeaders, &util.RuntimeOptions{})
+		if _err != nil {
+			return _err
+		}
+
+		return nil
+	}()
+
+	if tryErr != nil {
+		var err = &tea.SDKError{}
+		if _t, ok := tryErr.(*tea.SDKError); ok {
+			err = _t
+		} else {
+			err.Message = tea.String(tryErr.Error())
+		}
+		if !tea.BoolValue(util.Empty(err.Code)) && !tea.BoolValue(util.Empty(err.Message)) {
+			// err 中含有 code 和 message 属性，可帮助开发定位问题
+		}
+
+	}
+	return _err
+}
+
+func main() {
+	err := _main(tea.StringSlice(os.Args[1:]))
+	if err != nil {
+		panic(err)
+	}
+}
